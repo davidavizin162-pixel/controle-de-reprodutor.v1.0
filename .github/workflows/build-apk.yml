@@ -22,13 +22,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Create Gradle wrapper if missing
-        run: |
-          if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.5
-          fi
-          chmod +x ./gradlew
-
       - name: Ensure settings.gradle exists
         run: |
           if [ ! -f "settings.gradle" ]; then
@@ -61,6 +54,13 @@ jobs:
           }
           EOF
           fi
+
+      - name: Create Gradle wrapper if missing
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.5
+          fi
+          chmod +x ./gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
